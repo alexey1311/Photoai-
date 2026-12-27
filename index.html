@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Что на фото? — AI-распознавание</title>
+<meta name="theme-color" content="#0f172a" />
+<meta name="description" content="Нейросеть распознаёт объекты на ваших фото прямо в браузере" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="logo">👁️ Что на фото?</div>
+  <div class="status" id="status">Загрузка нейросети…</div>
+</header>
+
+<main class="main">
+  <section class="card" id="capture-card">
+    <div class="drop-zone" id="drop-zone">
+      <div class="drop-icon">📷</div>
+      <p class="drop-text">Сделайте фото или выберите из галереи</p>
+      <div class="buttons">
+        <button class="btn btn-primary" id="btn-camera">📸 Камера</button>
+        <button class="btn btn-secondary" id="btn-gallery">🖼️ Галерея</button>
+      </div>
+    </div>
+    <input type="file" id="file-input" accept="image/*" hidden />
+  </section>
+
+  <section class="card hidden" id="result-card">
+    <div class="preview-wrap">
+      <img id="preview" alt="Загруженное фото" />
+      <div class="loader hidden" id="loader">
+        <div class="spinner"></div>
+        <div>Распознаю…</div>
+      </div>
+    </div>
+    <div id="results"></div>
+    <div class="actions">
+      <button class="btn btn-ghost" id="btn-retry">🔄 Другое фото</button>
+    </div>
+  </section>
+
+  <section class="card" id="history-card">
+    <h2>История распознаваний</h2>
+    <div id="history"><p class="muted">Пока пусто — распознайте первое фото.</p></div>
+    <button class="btn btn-ghost small hidden" id="btn-clear">Очистить историю</button>
+  </section>
+</main>
+
+<footer class="footer">
+  Работает офлайн после первого запуска · MobileNet · без отправки фото на сервер
+</footer>
+
+<canvas id="work-canvas" hidden></canvas>
+<script src="app.js"></script>
+</body>
+</html>
